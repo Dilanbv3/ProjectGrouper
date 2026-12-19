@@ -1,0 +1,6 @@
+flask==3.0.3
+python-dotenv==1.0.1
+cryptography==43.0.3
+flask-wtf==1.2.1
+flask-limiter==3.8.0
+pytest==8.3.3

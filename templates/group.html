@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ group.name }}{% endblock %}
+{% block content %}
+  <h1>{{ group.name }}</h1>
+  {% if can_manage %}
+    <p>Invite code (share it with your team): <code>{{ group.invite_code }}</code></p>
+  {% endif %}
+
+  <h2>Sections</h2>
+  <ul>
+    {% for sec in sections %}
+      <li><a href="{{ url_for('section', sid=sec.id) }}">{{ sec.name }}</a></li>
+    {% endfor %}
+  </ul>
+  {% if can_manage %}
+    <form method="post" action="{{ url_for('new_section', gid=group.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input name="name" required maxlength="40" placeholder="New section name">
+      <button type="submit">Add section</button>
+    </form>
+  {% endif %}
+
+  <h2>Members</h2>
+  <ul>
+    {% for m in members %}
+      <li>
+        {{ m.username }} ({{ m.role }})
+        {% if m.id != g.user.id %}
+          <a href="{{ url_for('dm', uid=m.id) }}">Message</a>
+          {% if can_manage and m.role != 'owner' %}
+            <form method="post" action="{{ url_for('remove_member', gid=group.id, uid=m.id) }}" class="inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">Remove</button>
+            </form>
+          {% endif %}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,20 @@
+# Secrets: never commit the real .env (only .env.example)
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local database (contains password hashes and encrypted DMs)
+*.db
+
+# Runtime data: keep the folders, ignore their contents
+logs/*
+!logs/.gitkeep
+uploads/*
+!uploads/.gitkeep
+
+# macOS
+.DS_Store

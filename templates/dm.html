@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Messages with {{ other.username }}{% endblock %}
+{% block content %}
+  <h1>Private messages with {{ other.username }}</h1>
+  <ul class="chat">
+    {% for msg in conversation %}
+      <li><strong>{{ msg.username }}</strong> <small>{{ msg.created_at }}</small><br>{{ msg.body }}</li>
+    {% else %}
+      <li>No messages yet.</li>
+    {% endfor %}
+  </ul>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea name="body" required maxlength="1000" rows="3"></textarea>
+    <button type="submit">Send</button>
+  </form>
+{% endblock %}

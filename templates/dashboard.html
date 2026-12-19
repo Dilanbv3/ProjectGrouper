@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>My groups</h1>
+  <ul>
+    {% for grp in groups %}
+      <li><a href="{{ url_for('group', gid=grp.id) }}">{{ grp.name }}</a> ({{ grp.role }})</li>
+    {% else %}
+      <li>You are not in any group yet.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Create a group</h2>
+  <form method="post" action="{{ url_for('new_group') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="name" required maxlength="40" placeholder="Group name">
+    <button type="submit">Create</button>
+  </form>
+
+  <h2>Join a group</h2>
+  <form method="post" action="{{ url_for('join_group') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="invite_code" required maxlength="8" placeholder="Invite code">
+    <button type="submit">Join</button>
+  </form>
+{% endblock %}
